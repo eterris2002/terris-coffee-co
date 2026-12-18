@@ -4,7 +4,7 @@ import { BLENDS, SINGLE_ORIGINS } from "../data/coffees";
 const FEATURED = [
   BLENDS[0],          // Crème de la Crème
   SINGLE_ORIGINS[6],  // Ethiopian Mocha Djimma
-  BLENDS[3],          // Pico de Orizaba Mountain Water Blend
+  SINGLE_ORIGINS[7],  // Genuine Jamaican Blue Mountain
 ];
 
 export default function HomePage() {
@@ -20,34 +20,77 @@ export default function HomePage() {
           </p>
           <div className="hero-actions">
             <Link to="/store" className="btn btn-primary">
-              Browse the Store
+              Shop All Coffees
             </Link>
-            <Link to="/contact" className="btn btn-secondary">
-              Wholesale &amp; Enquiries
+            <Link to="/story" className="btn btn-secondary">
+              Our Story
             </Link>
           </div>
         </div>
       </section>
 
+      {/* Two-Column Category Split */}
+      <section className="section section-alt">
+        <div className="container">
+          <div className="section-header">
+            <p className="eyebrow">Explore the Range</p>
+            <h2>Shop by Category</h2>
+          </div>
+
+          <div className="category-grid">
+            <Link to="/store?category=blends" className="category-card">
+              <span className="roast-tag">{BLENDS.length} Coffees</span>
+              <h3>Signature Blends</h3>
+              <p>
+                House-crafted espresso and all-day blends, including our
+                Mountain Water decaf.
+              </p>
+              <span className="card-link">Explore Blends →</span>
+            </Link>
+
+            <Link to="/store?category=single-origin" className="category-card">
+              <span className="roast-tag">{SINGLE_ORIGINS.length} Coffees</span>
+              <h3>Single Origin</h3>
+              <p>
+                Distinctive lots from East Africa, Central &amp; South America,
+                India, Indonesia, and Jamaica.
+              </p>
+              <span className="card-link">Explore Single Origins →</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Roasts */}
       <section className="section">
         <div className="container">
           <div className="section-header section-header-row">
             <div>
-              <h2>Featured Roasts</h2>
-              <p>A taste of our current blends and single origins.</p>
+              <h2>Popular Roasts</h2>
+              <p>Click any coffee to choose your bag size and grind.</p>
             </div>
             <Link to="/store" className="card-link">
-              View all 17 coffees →
+              View all {BLENDS.length + SINGLE_ORIGINS.length} coffees →
             </Link>
           </div>
 
           <div className="roast-grid">
             {FEATURED.map((coffee) => (
-              <article key={coffee.id} className="roast-card">
+              <Link
+                key={coffee.id}
+                to={`/store/${coffee.id}`}
+                className="roast-card roast-card-link"
+              >
                 <div className="card-badges">
                   <span className="roast-tag">{coffee.roast}</span>
                   {coffee.badge && (
-                    <span className="roast-badge badge-decaf">
+                    <span
+                      className={`roast-badge ${
+                        coffee.badge === "Decaf"
+                          ? "badge-decaf"
+                          : "badge-reserve"
+                      }`}
+                    >
                       {coffee.badge}
                     </span>
                   )}
@@ -59,60 +102,25 @@ export default function HomePage() {
                   <span className="roast-price">
                     {coffee.price} <small>/ {coffee.weight}</small>
                   </span>
-                  <Link to="/store" className="card-link">
-                    View in Store →
-                  </Link>
+                  <span className="card-link">View Coffee →</span>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section section-alt">
-        <div className="container story-grid">
-          <div>
-            <p className="eyebrow">Our Approach</p>
-            <h2>No shortcuts. Just great coffee.</h2>
-            <p className="story-copy">
-              Terris Coffee Co. started with a simple goal: bring consistent,
-              traceable specialty coffee to everyday brewers without the
-              pretension. Every batch is profiled to highlight the natural
-              character of the bean.
-            </p>
-          </div>
-
-          <div className="pillars">
-            <div className="pillar">
-              <h3>Traceable Origins</h3>
-              <p>Seasonally selected lots from trusted farms and co-ops.</p>
-            </div>
-            <div className="pillar">
-              <h3>Roasted Fresh</h3>
-              <p>Dispatched shortly after roasting for peak flavour.</p>
-            </div>
-            <div className="pillar">
-              <h3>Built for Any Brewer</h3>
-              <p>Balanced profiles that shine in espresso and filter alike.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
+      {/* Compact Wholesale / Contact Strip */}
       <section className="section">
         <div className="container contact-box">
-          <h2>Get in Touch</h2>
+          <h2>Wholesale &amp; Trade Supply</h2>
           <p>
-            Interested in stocking Terris Coffee Co., placing an order, or
-            collaborating? Drop us a message and we&apos;ll get right back to
-            you.
+            Looking to serve Terris Coffee Co. in your café, restaurant, or
+            workplace?
           </p>
-          <a
-            href="mailto:eterris@terriscoffeeco.com"
-            className="btn btn-primary"
-          >
-            eterris@terriscoffeeco.com
-          </a>
+          <Link to="/contact" className="btn btn-primary">
+            Get in Touch
+          </Link>
         </div>
       </section>
     </>
