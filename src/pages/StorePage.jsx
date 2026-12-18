@@ -1,35 +1,6 @@
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
+import CoffeeCard from "../components/CoffeeCard";
 import { BLENDS, SINGLE_ORIGINS } from "../data/coffees";
-
-function CoffeeCard({ coffee }) {
-  return (
-    <Link to={`/store/${coffee.id}`} className="roast-card roast-card-link">
-      <div className="card-badges">
-        <span className="roast-tag">{coffee.roast}</span>
-        {coffee.badge && (
-          <span
-            className={`roast-badge ${
-              coffee.badge === "Decaf" ? "badge-decaf" : "badge-reserve"
-            }`}
-          >
-            {coffee.badge}
-          </span>
-        )}
-      </div>
-
-      <h3>{coffee.name}</h3>
-      <p className="roast-origin">{coffee.subtitle}</p>
-      <p className="roast-notes">{coffee.notes}</p>
-
-      <div className="roast-footer">
-        <span className="roast-price">
-          {coffee.price} <small>/ {coffee.weight}</small>
-        </span>
-        <span className="card-link">Select Options →</span>
-      </div>
-    </Link>
-  );
-}
 
 export default function StorePage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -55,9 +26,11 @@ export default function StorePage() {
       <section className="page-hero">
         <div className="container">
           <p className="eyebrow">Coffee Store</p>
-          <h1>Small-Batch Blends &amp; Single Origins</h1>
+          <h1>
+            Small-Batch Blends &amp; <em>Single Origins</em>
+          </h1>
           <p className="hero-sub">
-            Select any coffee below to view tasting notes and choose your bag
+            Select any coffee to inspect its origin profile and choose your bag
             size and grind.
           </p>
 
@@ -99,11 +72,11 @@ export default function StorePage() {
         <section className="section store-section">
           <div className="container">
             <div className="section-header">
-              <p className="eyebrow">House Crafted</p>
+              <p className="eyebrow">01 — House Crafted</p>
               <h2>Signature Blends</h2>
               <p>
-                Balanced multi-origin profiles designed for espresso, milk
-                drinks, and everyday brewing.
+                Multi-origin profiles balanced for rich espresso, milk drinks,
+                and dependable daily brewing.
               </p>
             </div>
 
@@ -122,11 +95,11 @@ export default function StorePage() {
         >
           <div className="container">
             <div className="section-header">
-              <p className="eyebrow">Traceable Lots</p>
+              <p className="eyebrow">02 — Traceable Lots</p>
               <h2>Single Origin Coffees</h2>
               <p>
-                Distinctive coffees from across the globe, each roasted to
-                highlight the character of its growing region.
+                Distinctive regional harvests, each roasted to preserve the
+                character of its terroir.
               </p>
             </div>
 

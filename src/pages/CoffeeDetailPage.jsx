@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import CoffeeCard, { RoastScale } from "../components/CoffeeCard";
+import OriginMap from "../components/OriginMap";
 import { BLENDS, SINGLE_ORIGINS } from "../data/coffees";
 
 const GRINDS = [
@@ -66,33 +68,47 @@ export default function CoffeeDetailPage() {
           </nav>
 
           <div className="detail-grid">
-            {/* Left: Visual Card / Spec Overview */}
+            {/* Left: Large Cartographic Origin Card */}
             <div className="detail-visual">
-              <div className="detail-visual-inner">
-                <span className="eyebrow">{category}</span>
-                <h2>{coffee.name}</h2>
-                <p className="detail-visual-sub">{coffee.subtitle}</p>
-                <div className="detail-specs">
-                  <div className="spec-item">
-                    <span className="spec-label">Roast Profile</span>
-                    <strong>{coffee.roast}</strong>
-                  </div>
-                  <div className="spec-item">
-                    <span className="spec-label">Origin / Style</span>
-                    <strong>{coffee.subtitle}</strong>
-                  </div>
-                  <div className="spec-item">
-                    <span className="spec-label">Format</span>
-                    <strong>Whole Bean or Custom Ground</strong>
-                  </div>
+              <OriginMap
+                isoCode={coffee.isoCode}
+                coords={coffee.coords}
+                coordLabel={coffee.coordLabel}
+                region={coffee.region}
+                blendPins={coffee.blendPins}
+                mapPadding={coffee.mapPadding}
+                gridStep={coffee.gridStep}
+                variant="detail"
+              />
+              <div className="detail-specs">
+                <div className="spec-item">
+                  <span className="spec-label">Category</span>
+                  <strong>{category}</strong>
+                </div>
+                <div className="spec-item">
+                  <span className="spec-label">Origin / Region</span>
+                  <strong>
+                    {coffee.subtitle}
+                    {coffee.region && coffee.region !== coffee.subtitle
+                      ? ` — ${coffee.region}`
+                      : ""}
+                  </strong>
+                </div>
+                <div className="spec-item">
+                  <span className="spec-label">Roast Profile</span>
+                  <RoastScale level={coffee.roastLevel} label={coffee.roast} />
+                </div>
+                <div className="spec-item">
+                  <span className="spec-label">Preparation</span>
+                  <strong>Whole Bean or Custom Ground</strong>
                 </div>
               </div>
             </div>
 
-            {/* Right: Details & Order Options */}
+            {/* Right: Order Options */}
             <div className="detail-info">
               <div className="card-badges">
-                <span className="roast-tag">{coffee.roast}</span>
+                <span className="roast-tag">{category}</span>
                 {coffee.badge && (
                   <span
                     className={`roast-badge ${
@@ -191,6 +207,7 @@ export default function CoffeeDetailPage() {
         <div className="container">
           <div className="section-header section-header-row">
             <div>
+              <p className="eyebrow">Continue Exploring</p>
               <h2>More {blendMatch ? "Signature Blends" : "Single Origins"}</h2>
             </div>
             <Link to={`/store?category=${categorySlug}`} className="card-link">
@@ -200,35 +217,7 @@ export default function CoffeeDetailPage() {
 
           <div className="roast-grid">
             {related.map((item) => (
-              <Link
-                key={item.id}
-                to={`/store/${item.id}`}
-                className="roast-card roast-card-link"
-              >
-                <div className="card-badges">
-                  <span className="roast-tag">{item.roast}</span>
-                  {item.badge && (
-                    <span
-                      className={`roast-badge ${
-                        item.badge === "Decaf"
-                          ? "badge-decaf"
-                          : "badge-reserve"
-                      }`}
-                    >
-                      {item.badge}
-                    </span>
-                  )}
-                </div>
-                <h3>{item.name}</h3>
-                <p className="roast-origin">{item.subtitle}</p>
-                <p className="roast-notes">{item.notes}</p>
-                <div className="roast-footer">
-                  <span className="roast-price">
-                    {item.price} <small>/ {item.weight}</small>
-                  </span>
-                  <span className="card-link">View Coffee →</span>
-                </div>
-              </Link>
+              <CoffeeCard key={item.id} coffee={item} />
             ))}
           </div>
         </div>

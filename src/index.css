@@ -1,15 +1,18 @@
 :root {
   --bg: #fcf9f5;
   --surface: #ffffff;
-  --surface-alt: #f6efe6;
-  --text: #261611;
-  --text-muted: #614e47;
-  --accent: #4c1e0e;       /* Matches your logo's rich coffee brown */
-  --accent-hover: #361409;
-  --accent-light: #f2e7de;
-  --border: #e6dacd;
-  --radius: 12px;
-  --max-width: 1120px;
+  --surface-alt: #f5eee5;
+  --map-ocean: #f9f4ec;
+  --text: #22130e;
+  --text-muted: #66534b;
+  --accent: #4c1e0e;
+  --accent-hover: #351308;
+  --accent-light: #f3e8de;
+  --bronze: #9a6b3e;
+  --border: rgba(76, 30, 14, 0.13);
+  --border-strong: rgba(76, 30, 14, 0.28);
+  --radius: 6px;
+  --max-width: 1160px;
 }
 
 *,
@@ -29,6 +32,7 @@ body {
   background-color: var(--bg);
   color: var(--text);
   line-height: 1.6;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
 }
 
@@ -36,8 +40,16 @@ h1,
 h2,
 h3 {
   font-family: "Fraunces", Georgia, serif;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+h1 em,
+h2 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
 }
 
 a {
