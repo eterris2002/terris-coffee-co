@@ -1356,10 +1356,12 @@
   grid-template-columns: 1.55fr 0.95fr;
   gap: 24px;
   align-items: stretch;
+  height: 590px;
 }
 
 .world-map-stage {
   position: relative;
+  height: 100%;
   background: var(--map-ocean);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -1396,8 +1398,13 @@
 }
 
 .world-country-origin:hover,
+.world-country-origin.is-hovered {
+  fill: rgba(76, 30, 14, 0.42);
+  stroke-width: 1.35;
+}
+
 .world-country-origin.is-active {
-  fill: rgba(76, 30, 14, 0.52);
+  fill: rgba(76, 30, 14, 0.56);
   stroke-width: 1.5;
 }
 
@@ -1411,7 +1418,8 @@
   transition: r 0.18s ease, fill 0.18s ease;
 }
 
-.world-pin.is-active .world-pin-halo {
+.world-pin.is-active .world-pin-halo,
+.world-pin.is-hovered .world-pin-halo {
   fill: rgba(76, 30, 14, 0.24);
 }
 
@@ -1432,6 +1440,7 @@
   box-shadow: 0 12px 26px rgba(34, 19, 14, 0.25);
   min-width: 170px;
   z-index: 5;
+  transition: opacity 0.15s ease;
 }
 
 .map-tooltip--below {
@@ -1461,35 +1470,57 @@
 
 /* Atlas Side Inspector */
 .atlas-inspector {
+  height: 100%;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
+  box-shadow: 0 14px 34px rgba(34, 19, 14, 0.05);
+}
+
+.atlas-inspector-inner {
+  height: 100%;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 14px 34px rgba(34, 19, 14, 0.05);
+  animation: atlasFadeIn 0.2s ease;
+}
+
+@keyframes atlasFadeIn {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .atlas-inspector-map {
   border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.atlas-inspector-map .origin-map--card {
+  aspect-ratio: auto;
+  height: 225px;
 }
 
 .atlas-inspector-body {
-  padding: 24px 26px;
+  padding: 22px 24px;
   display: flex;
   flex-direction: column;
   flex: 1;
+  min-height: 0;
 }
 
 .atlas-inspector-body h3 {
-  font-size: 1.5rem;
+  font-size: clamp(1.25rem, 1.8vw, 1.48rem);
   margin-bottom: 4px;
 }
 
 .atlas-inspector-notes {
-  font-size: 0.93rem;
+  font-size: 0.92rem;
   color: var(--text-muted);
-  margin: 12px 0 24px;
+  margin: 10px 0 16px;
   flex-grow: 1;
 }
 
@@ -1500,6 +1531,12 @@
   gap: 12px;
   padding-top: 16px;
   border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+
+.atlas-inspector-footer .btn {
+  padding: 12px 18px;
+  white-space: nowrap;
 }
 
 /* Quick-Select Origin Chips */
@@ -1522,6 +1559,11 @@
 }
 
 .origin-chip:hover,
+.origin-chip.is-hovered {
+  border-color: var(--border-strong);
+  background: var(--surface-alt);
+}
+
 .origin-chip.active {
   border-color: var(--accent);
   background: var(--accent-light);
@@ -1900,11 +1942,29 @@
   margin-top: 24px;
 }
 
+@media (max-width: 1024px) {
+  .world-atlas-grid {
+    grid-template-columns: 1fr;
+    height: auto;
+    gap: 24px;
+  }
+
+  .world-map-stage,
+  .atlas-inspector,
+  .atlas-inspector-inner {
+    height: auto;
+  }
+
+  .atlas-inspector-map .origin-map--card {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+}
+
 /* Mobile Responsive */
 @media (max-width: 900px) {
   .hero-split,
-  .detail-grid,
-  .world-atlas-grid {
+  .detail-grid {
     grid-template-columns: 1fr;
     gap: 32px;
   }

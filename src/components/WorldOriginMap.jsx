@@ -84,17 +84,18 @@ export default function WorldOriginMap() {
     [mapGeometry.pins, hoveredId]
   );
 
+  // Inspector stays anchored to the clicked origin so it never flickers on hover
   const activeCoffee = useMemo(() => {
-    const targetId = hoveredId || selectedId;
     return (
-      MAP_ORIGINS.find((c) => c.id === targetId) ||
+      MAP_ORIGINS.find((c) => c.id === selectedId) ||
       visibleOrigins[0] ||
       MAP_ORIGINS[0]
     );
-  }, [hoveredId, selectedId, visibleOrigins]);
+  }, [selectedId, visibleOrigins]);
 
   const handleSelectRegion = (region) => {
     setRegionFilter(region);
+    setHoveredId(null);
     const matching =
       region === "All"
         ? MAP_ORIGINS
@@ -127,11 +128,11 @@ export default function WorldOriginMap() {
 
         <div className="atlas-legend">
           <span className="legend-swatch" />
-          <span>Hover or click a highlighted country</span>
+          <span>Hover to preview · Click to inspect</span>
         </div>
       </div>
 
-      {/* Interactive Map + Side Inspector */}
+      {/* Interactive Map + Locked-Height Side Inspector */}
       <div className="world-atlas-grid">
         <div className="world-map-stage">
           <svg
@@ -164,10 +165,10 @@ export default function WorldOriginMap() {
             />
             <text
               x="16"
-              y={mapGeometry.tropicBand.y - 6}
+              y={mapGeometry.tropicBand.y + mapGeometry.tropicBand.height + 15}
               className="belt-label"
             >
-              TROPIC OF CANCER · COFFEE BELT
+              COFFEE BELT · 23.5° N – 23.5° S
             </text>
 
             {/* Countries */}
@@ -175,10 +176,8 @@ export default function WorldOriginMap() {
               {mapGeometry.countries.map((country) => {
                 const isOrigin =
                   country.coffee && visibleIsoSet.has(country.id);
-                const isActive =
-                  isOrigin &&
-                  (country.coffee.id === hoveredId ||
-                    (!hoveredId && country.coffee.id === selectedId));
+                const isSelected = isOrigin && country.coffee.id === selectedId;
+                const isHovered = isOrigin && country.coffee.id === hoveredId;
 
                 return (
                   <path
@@ -186,7 +185,9 @@ export default function WorldOriginMap() {
                     d={country.d}
                     className={
                       isOrigin
-                        ? `world-country-origin ${isActive ? "is-active" : ""}`
+                        ? `world-country-origin ${
+                            isSelected ? "is-active" : ""
+                          } ${isHovered ? "is-hovered" : ""}`
                         : "world-country-base"
                     }
                     onMouseEnter={
@@ -205,21 +206,23 @@ export default function WorldOriginMap() {
               })}
             </g>
 
-            {/* Interactive Origin Pins (ensures tiny islands/nations are easy to hit) */}
+            {/* Interactive Origin Pins */}
             <g>
               {mapGeometry.pins.map((pin) => {
                 const iso = String(pin.coffee.isoCode).padStart(3, "0");
                 if (!visibleIsoSet.has(iso)) return null;
 
-                const isActive =
-                  pin.coffee.id === hoveredId ||
-                  (!hoveredId && pin.coffee.id === selectedId);
+                const isSelected = pin.coffee.id === selectedId;
+                const isHovered = pin.coffee.id === hoveredId;
+                const isHighlighted = isSelected || isHovered;
 
                 return (
                   <g
                     key={pin.coffee.id}
                     transform={`translate(${pin.x}, ${pin.y})`}
-                    className={`world-pin ${isActive ? "is-active" : ""}`}
+                    className={`world-pin ${isSelected ? "is-active" : ""} ${
+                      isHovered ? "is-hovered" : ""
+                    }`}
                     tabIndex={0}
                     role="button"
                     aria-label={`Inspect ${pin.coffee.name} (${pin.coffee.region})`}
@@ -234,14 +237,13 @@ export default function WorldOriginMap() {
                       }
                     }}
                   >
-                    {/* Generous invisible hit area */}
                     <circle r="13" fill="transparent" />
                     <circle
-                      r={isActive ? 10 : 6.5}
+                      r={isHighlighted ? 10 : 6.5}
                       className="world-pin-halo"
                     />
                     <circle
-                      r={isActive ? 4.2 : 3}
+                      r={isHighlighted ? 4.2 : 3}
                       className="world-pin-core"
                     />
                   </g>
@@ -273,78 +275,77 @@ export default function WorldOriginMap() {
           )}
         </div>
 
-        {/* Live Inspector Panel */}
+        {/* Locked-Height Inspector Panel */}
         {activeCoffee && (
           <aside className="atlas-inspector" aria-live="polite">
-            <div className="atlas-inspector-map">
-              <OriginMap
-                isoCode={activeCoffee.isoCode}
-                coords={activeCoffee.coords}
-                coordLabel={activeCoffee.coordLabel}
-                region={activeCoffee.region}
-                mapPadding={activeCoffee.mapPadding}
-                gridStep={activeCoffee.gridStep}
-                variant="card"
-              />
-            </div>
-
-            <div className="atlas-inspector-body">
-              <div className="card-badges">
-                <span className="roast-tag">
-                  {activeCoffee.badge === "Decaf"
-                    ? "Mountain Water Decaf"
-                    : "Single Origin"}
-                </span>
-                {activeCoffee.badge && (
-                  <span
-                    className={`roast-badge ${
-                      activeCoffee.badge === "Decaf"
-                        ? "badge-decaf"
-                        : "badge-reserve"
-                    }`}
-                  >
-                    {activeCoffee.badge}
-                  </span>
-                )}
+            <div key={activeCoffee.id} className="atlas-inspector-inner">
+              <div className="atlas-inspector-map">
+                <OriginMap
+                  isoCode={activeCoffee.isoCode}
+                  coords={activeCoffee.coords}
+                  coordLabel={activeCoffee.coordLabel}
+                  region={activeCoffee.region}
+                  mapPadding={activeCoffee.mapPadding}
+                  gridStep={activeCoffee.gridStep}
+                  variant="card"
+                />
               </div>
 
-              <h3>{activeCoffee.name}</h3>
-              <p className="roast-origin">
-                {activeCoffee.subtitle} — {activeCoffee.region}
-              </p>
+              <div className="atlas-inspector-body">
+                <div className="card-badges">
+                  <span className="roast-tag">
+                    {activeCoffee.badge === "Decaf"
+                      ? "Mountain Water Decaf"
+                      : "Single Origin"}
+                  </span>
+                  {activeCoffee.badge && (
+                    <span className="roast-badge badge-decaf">
+                      {activeCoffee.badge}
+                    </span>
+                  )}
+                </div>
 
-              <RoastScale
-                level={activeCoffee.roastLevel}
-                label={activeCoffee.roast}
-              />
+                <h3>{activeCoffee.name}</h3>
+                <p className="roast-origin">
+                  {activeCoffee.subtitle} — {activeCoffee.region}
+                </p>
 
-              <p className="atlas-inspector-notes">{activeCoffee.notes}</p>
+                <RoastScale
+                  level={activeCoffee.roastLevel}
+                  label={activeCoffee.roast}
+                />
 
-              <div className="atlas-inspector-footer">
-                <span className="roast-price">
-                  {activeCoffee.price} <small>/ {activeCoffee.weight}</small>
-                </span>
-                <Link
-                  to={`/store/${activeCoffee.id}`}
-                  className="btn btn-primary"
-                >
-                  Choose Grind &amp; Order
-                </Link>
+                <p className="atlas-inspector-notes">{activeCoffee.notes}</p>
+
+                <div className="atlas-inspector-footer">
+                  <span className="roast-price">
+                    {activeCoffee.price} <small>/ {activeCoffee.weight}</small>
+                  </span>
+                  <Link
+                    to={`/store/${activeCoffee.id}`}
+                    className="btn btn-primary"
+                  >
+                    Choose Grind &amp; Order
+                  </Link>
+                </div>
               </div>
             </div>
           </aside>
         )}
       </div>
 
-      {/* Quick-Select Origin Chips (especially handy on mobile) */}
+      {/* Quick-Select Origin Chips */}
       <div className="origin-chip-list">
         {visibleOrigins.map((coffee) => {
-          const isSelected = coffee.id === (hoveredId || selectedId);
+          const isSelected = coffee.id === selectedId;
+          const isHovered = coffee.id === hoveredId;
           return (
             <button
               key={coffee.id}
               type="button"
-              className={`origin-chip ${isSelected ? "active" : ""}`}
+              className={`origin-chip ${isSelected ? "active" : ""} ${
+                isHovered && !isSelected ? "is-hovered" : ""
+              }`}
               onMouseEnter={() => setHoveredId(coffee.id)}
               onMouseLeave={() => setHoveredId(null)}
               onClick={() => setSelectedId(coffee.id)}
