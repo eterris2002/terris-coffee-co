@@ -1068,11 +1068,496 @@
   opacity: 0.4;
 }
 
+/* Finder Mode Switcher */
+.mode-switcher {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 290px));
+  gap: 14px;
+}
+
+.mode-tab {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.mode-tab:hover {
+  border-color: var(--border-strong);
+}
+
+.mode-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fcf9f5;
+  box-shadow: 0 12px 28px rgba(76, 30, 14, 0.16);
+}
+
+.mode-tab-num {
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--bronze);
+}
+
+.mode-tab.active .mode-tab-num {
+  color: #dfbe9a;
+}
+
+.mode-tab strong {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.mode-tab small {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.mode-tab.active small {
+  color: #e6d4c8;
+}
+
+/* Taste Quiz */
+.quiz-shell {
+  max-width: 780px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 18px 42px rgba(34, 19, 14, 0.05);
+}
+
+.quiz-topbar {
+  padding: 20px 32px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-alt);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.quiz-step-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.quiz-progress-track {
+  flex: 1;
+  max-width: 260px;
+  height: 4px;
+  background: rgba(76, 30, 14, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.quiz-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.quiz-body {
+  padding: 40px 36px 32px;
+}
+
+.quiz-body h2 {
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+  margin-bottom: 8px;
+}
+
+.quiz-hint {
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.quiz-option {
+  text-align: left;
+  padding: 22px 22px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.18s ease, transform 0.18s ease, background-color 0.18s ease;
+}
+
+.quiz-option:hover {
+  border-color: var(--accent);
+  background: var(--surface);
+  transform: translateY(-2px);
+}
+
+.quiz-option.selected {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+.quiz-option-title {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.quiz-option-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.quiz-nav {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+}
+
+.quiz-back-btn {
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.quiz-back-btn:hover:not(:disabled) {
+  color: var(--accent);
+}
+
+.quiz-back-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Quiz Results */
+.quiz-results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.quiz-results-header h2 {
+  font-size: clamp(1.85rem, 3vw, 2.45rem);
+  margin-bottom: 8px;
+}
+
+.quiz-results-sub {
+  color: var(--text-muted);
+  max-width: 580px;
+}
+
+.quiz-results-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.quiz-match-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.quiz-match-wrap .roast-card {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  flex: 1;
+}
+
+.quiz-match-banner {
+  background: var(--accent);
+  color: #fcf9f5;
+  padding: 12px 18px;
+  border-top-left-radius: var(--radius);
+  border-top-right-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.quiz-rank {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e4c3a1;
+}
+
+.quiz-reason {
+  font-size: 0.82rem;
+  color: #faf4ee;
+}
+
+.quiz-footer-cta {
+  margin-top: 44px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.94rem;
+  color: var(--text-muted);
+}
+
+/* Interactive World Origin Map */
+.atlas-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.atlas-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.legend-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: rgba(76, 30, 14, 0.34);
+  border: 1.5px solid var(--accent);
+}
+
+.world-atlas-grid {
+  display: grid;
+  grid-template-columns: 1.55fr 0.95fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.world-map-stage {
+  position: relative;
+  background: var(--map-ocean);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.world-map-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.belt-label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  fill: rgba(154, 107, 62, 0.65);
+}
+
+.world-country-base {
+  fill: #eee5d8;
+  stroke: rgba(76, 30, 14, 0.14);
+  stroke-width: 0.55;
+}
+
+.world-country-origin {
+  fill: rgba(76, 30, 14, 0.24);
+  stroke: #4c1e0e;
+  stroke-width: 1;
+  cursor: pointer;
+  transition: fill 0.18s ease, stroke-width 0.18s ease;
+}
+
+.world-country-origin:hover,
+.world-country-origin.is-active {
+  fill: rgba(76, 30, 14, 0.52);
+  stroke-width: 1.5;
+}
+
+.world-pin {
+  cursor: pointer;
+  outline: none;
+}
+
+.world-pin-halo {
+  fill: rgba(154, 107, 62, 0.26);
+  transition: r 0.18s ease, fill 0.18s ease;
+}
+
+.world-pin.is-active .world-pin-halo {
+  fill: rgba(76, 30, 14, 0.24);
+}
+
+.world-pin-core {
+  fill: #4c1e0e;
+  stroke: #fcf9f5;
+  stroke-width: 1.1;
+}
+
+.map-tooltip {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 14px));
+  background: #22130e;
+  color: #fcf9f5;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  pointer-events: none;
+  box-shadow: 0 12px 26px rgba(34, 19, 14, 0.25);
+  min-width: 170px;
+  z-index: 5;
+}
+
+.map-tooltip--below {
+  transform: translate(-50%, 16px);
+}
+
+.map-tooltip-region {
+  display: block;
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #dfbe9a;
+}
+
+.map-tooltip strong {
+  display: block;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 0.98rem;
+  margin: 2px 0;
+}
+
+.map-tooltip-meta {
+  display: block;
+  font-size: 0.76rem;
+  color: #dfd2c8;
+}
+
+/* Atlas Side Inspector */
+.atlas-inspector {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 14px 34px rgba(34, 19, 14, 0.05);
+}
+
+.atlas-inspector-map {
+  border-bottom: 1px solid var(--border);
+}
+
+.atlas-inspector-body {
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.atlas-inspector-body h3 {
+  font-size: 1.5rem;
+  margin-bottom: 4px;
+}
+
+.atlas-inspector-notes {
+  font-size: 0.93rem;
+  color: var(--text-muted);
+  margin: 12px 0 24px;
+  flex-grow: 1;
+}
+
+.atlas-inspector-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+/* Quick-Select Origin Chips */
+.origin-chip-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.origin-chip {
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.origin-chip:hover,
+.origin-chip.active {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+.origin-chip span {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.origin-chip small {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
 /* Mobile Responsive */
 @media (max-width: 900px) {
-  .hero-split {
+  .hero-split,
+  .detail-grid,
+  .world-atlas-grid {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 32px;
   }
 
   .detail-grid {
@@ -1136,5 +1621,21 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
+  }
+
+  .mode-switcher,
+  .quiz-options {
+    grid-template-columns: 1fr;
+  }
+
+  .quiz-topbar,
+  .quiz-body {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .atlas-inspector-footer {
+    flex-direction: column;
+    align-items: stretch;
   }
 }
