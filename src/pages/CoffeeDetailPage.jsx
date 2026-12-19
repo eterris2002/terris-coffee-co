@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import CoffeeCard, { RoastScale } from "../components/CoffeeCard";
 import OriginMap from "../components/OriginMap";
+import { useCart } from "../context/CartContext";
 import {
   BLENDS,
   GRIND_OPTIONS,
@@ -12,6 +13,8 @@ import {
 
 export default function CoffeeDetailPage() {
   const { id } = useParams();
+  const { addItem } = useCart();
+
   const [grind, setGrind] = useState(GRIND_OPTIONS[0]);
   const [weight, setWeight] = useState(WEIGHT_OPTIONS[0]);
   const [quantity, setQuantity] = useState(1);
@@ -51,11 +54,6 @@ export default function CoffeeDetailPage() {
   const related = (blendMatch ? BLENDS : SINGLE_ORIGINS)
     .filter((item) => item.id !== coffee.id)
     .slice(0, 3);
-
-  const subject = encodeURIComponent(`Order Enquiry: ${coffee.name}`);
-  const body = encodeURIComponent(
-    `Hi Terris Coffee Co.,\n\nI'd like to order:\n- Coffee: ${coffee.name}\n- Weight: ${weight} (${formatPrice(unitPrice)} each)\n- Preparation: ${grind}\n- Quantity: ${quantity}\n- Estimated Total: ${formatPrice(totalPrice)}\n\nPlease let me know next steps for payment and delivery.`
-  );
 
   return (
     <>
@@ -210,7 +208,7 @@ export default function CoffeeDetailPage() {
                   <span id="qty-select">{quantity}</span>
                   <button
                     type="button"
-                    onClick={() => setQuantity((q) => q + 1)}
+                    onClick={() => setQuantity((q) => Math.min(20, q + 1))}
                     aria-label="Increase quantity"
                   >
                     +
@@ -219,12 +217,20 @@ export default function CoffeeDetailPage() {
               </div>
 
               <div className="detail-actions">
-                <a
-                  href={`mailto:eterris@terriscoffeeco.com?subject=${subject}&body=${body}`}
+                <button
+                  type="button"
                   className="btn btn-primary"
+                  onClick={() =>
+                    addItem({
+                      coffeeId: coffee.id,
+                      weight,
+                      grind,
+                      quantity,
+                    })
+                  }
                 >
-                  Order — {formatPrice(totalPrice)}
-                </a>
+                  Add to Basket — {formatPrice(totalPrice)}
+                </button>
                 <Link to="/store" className="btn btn-secondary">
                   Back to Store
                 </Link>

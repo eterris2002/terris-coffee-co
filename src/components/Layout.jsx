@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
+import { useCart } from "../context/CartContext";
+import CartDrawer from "./CartDrawer";
 
 const NAV_ITEMS = [
   { label: "Home", to: "/" },
@@ -13,8 +15,8 @@ export default function Layout() {
   const [logoError, setLogoError] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
+  const { itemCount, toggleCart } = useCart();
 
-  // Close mobile drawer and scroll to top on page navigation
   useEffect(() => {
     setMenuOpen(false);
     window.scrollTo(0, 0);
@@ -53,19 +55,48 @@ export default function Layout() {
             ))}
           </nav>
 
-          {/* Mobile Hamburger Button */}
-          <button
-            type="button"
-            className={`nav-toggle ${menuOpen ? "open" : ""}`}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
-            onClick={() => setMenuOpen((prev) => !prev)}
-          >
-            <span />
-            <span />
-            <span />
-          </button>
+          {/* Basket Button + Mobile Burger */}
+          <div className="nav-actions">
+            <button
+              type="button"
+              className="cart-nav-btn"
+              onClick={toggleCart}
+              aria-label={`Open shopping basket, ${itemCount} items`}
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                <path d="M3 6h18" />
+                <path d="M16 10a4 4 0 0 1-8 0" />
+              </svg>
+              <span className="cart-nav-label">Basket</span>
+              {itemCount > 0 && (
+                <span className="cart-badge">{itemCount}</span>
+              )}
+            </button>
+
+            <button
+              type="button"
+              className={`nav-toggle ${menuOpen ? "open" : ""}`}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              onClick={() => setMenuOpen((prev) => !prev)}
+            >
+              <span />
+              <span />
+              <span />
+            </button>
+          </div>
         </div>
 
         {/* Mobile Drawer */}
@@ -116,6 +147,8 @@ export default function Layout() {
           </div>
         </div>
       </footer>
+
+      <CartDrawer />
     </div>
   );
 }
