@@ -1,6 +1,7 @@
 import { useSearchParams } from "react-router-dom";
 import CoffeeQuiz from "../components/CoffeeQuiz";
 import WorldOriginMap from "../components/WorldOriginMap";
+import { MAP_ORIGINS } from "../data/coffees";
 
 export default function FinderPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -57,7 +58,7 @@ export default function FinderPage() {
               <span className="mode-tab-num">02</span>
               <span>
                 <strong>World Origin Map</strong>
-                <small>Explore 14 highlighted origins</small>
+                <small>Explore {MAP_ORIGINS.length} highlighted origins</small>
               </span>
             </button>
           </div>

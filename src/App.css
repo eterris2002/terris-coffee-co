@@ -623,6 +623,10 @@
   box-shadow: 0 18px 36px rgba(34, 19, 14, 0.07);
 }
 
+.roast-card-link {
+  cursor: pointer;
+}
+
 .roast-card-media {
   position: relative;
   border-bottom: 1px solid var(--border);
@@ -867,6 +871,22 @@
   color: #ffffff;
 }
 
+.option-pill--weight {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.option-pill--weight small {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.option-pill--weight.active small {
+  color: #ebd9cc;
+}
+
 .qty-control {
   display: inline-flex;
   align-items: center;
@@ -1034,38 +1054,6 @@
 
 .contact-box .btn-primary:hover {
   background: #ffffff;
-}
-
-/* Footer */
-.footer {
-  border-top: 1px solid var(--border);
-  padding: 36px 0;
-  font-size: 0.85rem;
-  color: var(--text-muted);
-}
-
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
-.footer-logo {
-  height: 34px;
-  width: auto;
-  opacity: 0.85;
-}
-
-.footer-info {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.footer-info .dot {
-  opacity: 0.4;
 }
 
 /* Finder Mode Switcher */
@@ -1551,6 +1539,38 @@
   margin-top: 2px;
 }
 
+/* Footer */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 36px 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-logo {
+  height: 34px;
+  width: auto;
+  opacity: 0.85;
+}
+
+.footer-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-info .dot {
+  opacity: 0.4;
+}
+
 /* Mobile Responsive */
 @media (max-width: 900px) {
   .hero-split,
@@ -1558,11 +1578,6 @@
   .world-atlas-grid {
     grid-template-columns: 1fr;
     gap: 32px;
-  }
-
-  .detail-grid {
-    grid-template-columns: 1fr;
-    gap: 36px;
   }
 }
 
@@ -1613,16 +1628,7 @@
   .story-grid,
   .category-grid,
   .contact-grid,
-  .roast-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .footer-inner {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-
+  .roast-grid,
   .mode-switcher,
   .quiz-options {
     grid-template-columns: 1fr;
@@ -1637,5 +1643,11 @@
   .atlas-inspector-footer {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
   }
 }

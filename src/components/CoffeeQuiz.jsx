@@ -22,7 +22,7 @@ const QUESTIONS = [
       },
       {
         value: "immersion",
-        title: "Cafetière or Aeropress",
+        title: "Cafetière or AeroPress",
         desc: "Rounded, full-bodied, and comforting.",
       },
       {
@@ -110,7 +110,7 @@ const QUESTIONS = [
     id: "caffeine",
     step: "05",
     prompt: "What are you shopping for today?",
-    hint: "Helps us balance daily staples, rare lots, and decaf.",
+    hint: "Helps us balance daily staples, distinctive origins, and decaf.",
     options: [
       {
         value: "everyday",
@@ -120,7 +120,7 @@ const QUESTIONS = [
       {
         value: "special",
         title: "Something Distinctive",
-        desc: "Standout single origins and rare reserves to savour.",
+        desc: "Standout single origins with distinctive regional character.",
       },
       {
         value: "decaf",
@@ -136,7 +136,7 @@ const ROAST_TARGET = { light: 2, medium: 3, dark: 4 };
 const BREW_LABEL = {
   espresso: "Great for espresso",
   filter: "Built for filter clarity",
-  immersion: "Rich in cafetière & Aeropress",
+  immersion: "Rich in cafetière & AeroPress",
 };
 
 const FLAVOUR_LABEL = {
@@ -201,19 +201,12 @@ function getRecommendations(answers) {
       } else if (answers.caffeine === "special") {
         if (q.tier === "special") {
           score += 3.5;
-          reasons.push(
-            coffee.badge === "Rare Reserve"
-              ? "Rare reserve highlight"
-              : "Distinctive single-origin lot"
-          );
+          reasons.push("Distinctive single-origin lot");
         }
       } else if (answers.caffeine === "everyday") {
         if (q.tier === "everyday") {
           score += 2.5;
           reasons.push("Dependable daily cup");
-        }
-        if (coffee.badge === "Rare Reserve") {
-          score -= 3;
         }
       }
     }
@@ -327,7 +320,7 @@ export default function CoffeeQuiz({ onSwitchToMap }) {
         <div className="quiz-footer-cta">
           <span>Want to browse the entire lineup?</span>
           <Link to="/store" className="card-link">
-            View all 17 coffees →
+            View all {ALL_COFFEES.length} coffees →
           </Link>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { BLENDS, SINGLE_ORIGINS } from "../data/coffees";
 
 export default function StoryPage() {
   return (
@@ -8,9 +9,9 @@ export default function StoryPage() {
           <p className="eyebrow">Our Story</p>
           <h1>Small-batch coffee, roasted without pretension.</h1>
           <p className="hero-sub">
-            From classic espresso blends to rare single-origin lots, every bag
-            from Terris Coffee Co. is roasted with consistency and clarity in
-            mind.
+            From classic espresso blends to distinctive single-origin lots,
+            every bag from Terris Coffee Co. is roasted with consistency and
+            clarity in mind.
           </p>
         </div>
       </section>
@@ -28,14 +29,14 @@ export default function StoryPage() {
 
           <div className="pillars">
             <div className="pillar">
-              <h3>13 Single Origins</h3>
+              <h3>{SINGLE_ORIGINS.length} Single Origins</h3>
               <p>
-                Spanning East Africa, Central &amp; South America, India,
-                Indonesia, and Jamaica.
+                Spanning East &amp; West Africa, Central &amp; South America,
+                India, and Indonesia.
               </p>
             </div>
             <div className="pillar">
-              <h3>4 Signature Blends</h3>
+              <h3>{BLENDS.length} Signature Blends</h3>
               <p>
                 House-crafted profiles including our chemical-free Mountain
                 Water decaf.
@@ -43,7 +44,7 @@ export default function StoryPage() {
             </div>
             <div className="pillar">
               <h3>Roasted to Order</h3>
-              <p>Freshly packed as whole bean or ground to suit your setup.</p>
+              <p>Freshly packed as whole beans or ground to suit your setup.</p>
             </div>
           </div>
         </div>

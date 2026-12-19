@@ -1,25 +1,26 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import CoffeeCard, { RoastScale } from "../components/CoffeeCard";
 import OriginMap from "../components/OriginMap";
-import { BLENDS, SINGLE_ORIGINS } from "../data/coffees";
-
-const GRINDS = [
-  "Whole Bean",
-  "Espresso",
-  "Filter / Pour-Over",
-  "Cafetière",
-  "Aeropress",
-  "Moka Pot",
-];
-
-const WEIGHTS = ["250g", "500g", "1kg"];
+import {
+  BLENDS,
+  GRIND_OPTIONS,
+  SINGLE_ORIGINS,
+  WEIGHT_OPTIONS,
+  formatPrice,
+} from "../data/coffees";
 
 export default function CoffeeDetailPage() {
   const { id } = useParams();
-  const [grind, setGrind] = useState("Whole Bean");
-  const [weight, setWeight] = useState("250g");
+  const [grind, setGrind] = useState(GRIND_OPTIONS[0]);
+  const [weight, setWeight] = useState(WEIGHT_OPTIONS[0]);
   const [quantity, setQuantity] = useState(1);
+
+  useEffect(() => {
+    setGrind(GRIND_OPTIONS[0]);
+    setWeight(WEIGHT_OPTIONS[0]);
+    setQuantity(1);
+  }, [id]);
 
   const blendMatch = BLENDS.find((c) => c.id === id);
   const singleMatch = SINGLE_ORIGINS.find((c) => c.id === id);
@@ -34,7 +35,7 @@ export default function CoffeeDetailPage() {
           <p className="eyebrow">Coffee Not Found</p>
           <h1>We couldn&apos;t find that roast.</h1>
           <p className="hero-sub">
-            It may have been rotated out of stock or moved.
+            It may have been rotated out of stock or discontinued.
           </p>
           <Link to="/store" className="btn btn-primary">
             Back to Store
@@ -44,13 +45,16 @@ export default function CoffeeDetailPage() {
     );
   }
 
+  const unitPrice = coffee.prices[weight];
+  const totalPrice = unitPrice * quantity;
+
   const related = (blendMatch ? BLENDS : SINGLE_ORIGINS)
     .filter((item) => item.id !== coffee.id)
     .slice(0, 3);
 
   const subject = encodeURIComponent(`Order Enquiry: ${coffee.name}`);
   const body = encodeURIComponent(
-    `Hi Terris Coffee Co.,\n\nI'd like to order:\n- Coffee: ${coffee.name}\n- Bag Size: ${weight}\n- Grind: ${grind}\n- Quantity: ${quantity}\n\nPlease let me know next steps for payment and delivery.`
+    `Hi Terris Coffee Co.,\n\nI'd like to order:\n- Coffee: ${coffee.name}\n- Weight: ${weight} (${formatPrice(unitPrice)} each)\n- Preparation: ${grind}\n- Quantity: ${quantity}\n- Estimated Total: ${formatPrice(totalPrice)}\n\nPlease let me know next steps for payment and delivery.`
   );
 
   return (
@@ -98,10 +102,42 @@ export default function CoffeeDetailPage() {
                   <span className="spec-label">Roast Profile</span>
                   <RoastScale level={coffee.roastLevel} label={coffee.roast} />
                 </div>
-                <div className="spec-item">
-                  <span className="spec-label">Preparation</span>
-                  <strong>Whole Bean or Custom Ground</strong>
-                </div>
+                {coffee.body && (
+                  <div className="spec-item">
+                    <span className="spec-label">Body</span>
+                    <strong>{coffee.body}</strong>
+                  </div>
+                )}
+                {coffee.acidity && (
+                  <div className="spec-item">
+                    <span className="spec-label">Acidity</span>
+                    <strong>{coffee.acidity}</strong>
+                  </div>
+                )}
+                {coffee.recommendedBrew && (
+                  <div className="spec-item">
+                    <span className="spec-label">Recommended Brew</span>
+                    <strong>{coffee.recommendedBrew}</strong>
+                  </div>
+                )}
+                {coffee.style && (
+                  <div className="spec-item">
+                    <span className="spec-label">Style</span>
+                    <strong>{coffee.style}</strong>
+                  </div>
+                )}
+                {coffee.process && (
+                  <div className="spec-item">
+                    <span className="spec-label">Process</span>
+                    <strong>{coffee.process}</strong>
+                  </div>
+                )}
+                {coffee.withMilk && (
+                  <div className="spec-item">
+                    <span className="spec-label">With Milk</span>
+                    <strong>{coffee.withMilk}</strong>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -110,46 +146,41 @@ export default function CoffeeDetailPage() {
               <div className="card-badges">
                 <span className="roast-tag">{category}</span>
                 {coffee.badge && (
-                  <span
-                    className={`roast-badge ${
-                      coffee.badge === "Decaf"
-                        ? "badge-decaf"
-                        : "badge-reserve"
-                    }`}
-                  >
-                    {coffee.badge}
-                  </span>
+                  <span className="roast-badge badge-decaf">{coffee.badge}</span>
                 )}
               </div>
 
               <h1>{coffee.name}</h1>
               <p className="detail-price">
-                {coffee.price} <small>/ {coffee.weight} bag</small>
+                {formatPrice(unitPrice)} <small>/ {weight} bag</small>
               </p>
               <p className="detail-notes">{coffee.notes}</p>
 
               <div className="option-group">
-                <label className="option-label">Bag Size</label>
+                <label className="option-label">Weight</label>
                 <div className="option-pills">
-                  {WEIGHTS.map((size) => (
+                  {WEIGHT_OPTIONS.map((size) => (
                     <button
                       key={size}
                       type="button"
-                      className={`option-pill ${
+                      className={`option-pill option-pill--weight ${
                         weight === size ? "active" : ""
                       }`}
                       onClick={() => setWeight(size)}
                     >
-                      {size}
+                      <span>{size}</span>
+                      <small>{formatPrice(coffee.prices[size])}</small>
                     </button>
                   ))}
                 </div>
               </div>
 
               <div className="option-group">
-                <label className="option-label">Grind</label>
+                <label className="option-label">
+                  How would you like it prepared?
+                </label>
                 <div className="option-pills">
-                  {GRINDS.map((option) => (
+                  {GRIND_OPTIONS.map((option) => (
                     <button
                       key={option}
                       type="button"
@@ -192,7 +223,7 @@ export default function CoffeeDetailPage() {
                   href={`mailto:eterris@terriscoffeeco.com?subject=${subject}&body=${body}`}
                   className="btn btn-primary"
                 >
-                  Order {coffee.name}
+                  Order — {formatPrice(totalPrice)}
                 </a>
                 <Link to="/store" className="btn btn-secondary">
                   Back to Store

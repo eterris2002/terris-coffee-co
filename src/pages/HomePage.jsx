@@ -3,12 +3,12 @@ import CoffeeCard from "../components/CoffeeCard";
 import OriginMap from "../components/OriginMap";
 import { BLENDS, SINGLE_ORIGINS } from "../data/coffees";
 
-const HERO_ORIGIN = SINGLE_ORIGINS[0]; // Brazilian showcase on Hero
+const HERO_ORIGIN = SINGLE_ORIGINS.find((c) => c.id === "brazilian");
 const FEATURED = [
-  SINGLE_ORIGINS[0], // Brazilian
-  SINGLE_ORIGINS[6], // Ethiopian Mocha Djimma
-  BLENDS[0],         // Crème de la Crème
-];
+  SINGLE_ORIGINS.find((c) => c.id === "brazilian"),
+  SINGLE_ORIGINS.find((c) => c.id === "ethiopian-mocha-djimma"),
+  BLENDS.find((c) => c.id === "creme-de-la-creme"),
+].filter(Boolean);
 
 export default function HomePage() {
   return (
@@ -22,39 +22,43 @@ export default function HomePage() {
             </h1>
             <p className="hero-sub">
               Single-origin lots and house-crafted blends, roasted to order in
-              small batches as whole bean or custom ground for your brewer.
+              small batches as whole beans or custom ground for your brewer.
             </p>
             <div className="hero-actions">
               <Link to="/store" className="btn btn-primary">
                 Explore the Store
               </Link>
-              <Link to="/story" className="btn btn-secondary">
-                Our Story
+              <Link to="/finder" className="btn btn-secondary">
+                Coffee Finder
               </Link>
             </div>
           </div>
 
-          <Link to={`/store/${HERO_ORIGIN.id}`} className="hero-atlas-card">
-            <div className="hero-atlas-header">
-              <span className="eyebrow">Origin Spotlight</span>
-              <span className="atlas-index">01 / 13</span>
-            </div>
-            <OriginMap
-              isoCode={HERO_ORIGIN.isoCode}
-              coords={HERO_ORIGIN.coords}
-              coordLabel={HERO_ORIGIN.coordLabel}
-              region={HERO_ORIGIN.region}
-              gridStep={HERO_ORIGIN.gridStep}
-              variant="detail"
-            />
-            <div className="hero-atlas-footer">
-              <div>
-                <strong>{HERO_ORIGIN.name}</strong>
-                <span>{HERO_ORIGIN.notes}</span>
+          {HERO_ORIGIN && (
+            <Link to={`/store/${HERO_ORIGIN.id}`} className="hero-atlas-card">
+              <div className="hero-atlas-header">
+                <span className="eyebrow">Origin Spotlight</span>
+                <span className="atlas-index">
+                  01 / {SINGLE_ORIGINS.length}
+                </span>
               </div>
-              <span className="card-link">View →</span>
-            </div>
-          </Link>
+              <OriginMap
+                isoCode={HERO_ORIGIN.isoCode}
+                coords={HERO_ORIGIN.coords}
+                coordLabel={HERO_ORIGIN.coordLabel}
+                region={HERO_ORIGIN.region}
+                gridStep={HERO_ORIGIN.gridStep}
+                variant="detail"
+              />
+              <div className="hero-atlas-footer">
+                <div>
+                  <strong>{HERO_ORIGIN.name}</strong>
+                  <span>{HERO_ORIGIN.notes}</span>
+                </div>
+                <span className="card-link">View →</span>
+              </div>
+            </Link>
+          )}
         </div>
       </section>
 
@@ -62,14 +66,14 @@ export default function HomePage() {
       <div className="craft-strip">
         <div className="container craft-strip-inner">
           <span>
-            <strong>13</strong> Single-Origin Regions
+            <strong>{SINGLE_ORIGINS.length}</strong> Single-Origin Regions
           </span>
           <span className="strip-divider" />
           <span>
-            <strong>4</strong> Signature Blends
+            <strong>{BLENDS.length}</strong> Signature Blends
           </span>
           <span className="strip-divider" />
-          <span>Whole Bean &amp; Custom Ground</span>
+          <span>Whole Beans &amp; Custom Ground</span>
           <span className="strip-divider" />
           <span>Small-Batch Roasted to Order</span>
         </div>
@@ -100,12 +104,14 @@ export default function HomePage() {
             <Link to="/store?category=single-origin" className="category-card">
               <div className="category-card-top">
                 <span className="category-num">02</span>
-                <span className="roast-tag">{SINGLE_ORIGINS.length} Coffees</span>
+                <span className="roast-tag">
+                  {SINGLE_ORIGINS.length} Coffees
+                </span>
               </div>
               <h3>Single Origin</h3>
               <p>
-                Traceable micro-regional lots spanning South America, East
-                Africa, India, Indonesia, and Jamaica&apos;s Blue Mountains.
+                Traceable micro-regional lots spanning South &amp; Central
+                America, East &amp; West Africa, India, and Indonesia.
               </p>
               <span className="card-link">Explore Single Origins →</span>
             </Link>
